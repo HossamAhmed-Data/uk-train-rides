@@ -1,0 +1,11 @@
+# Office and Power BI lock files
+~$*
+*.tmp
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+Thumbs.db
