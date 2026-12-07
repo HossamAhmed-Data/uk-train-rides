@@ -45,7 +45,21 @@ Five pages in `UK_Train_Rides.pbix`:
 
 Slicers on year, ticket class, purchase type, journey status and station filter the pages.
 
-Screenshots of the five pages are coming. The report file itself is in the repository and opens in Power BI Desktop.
+## Screenshots
+
+| Home | Executive Overview |
+|---|---|
+| ![Home](screenshots/01-home.png) | ![Executive Overview](screenshots/02-executive-overview.png) |
+
+| Operations Analytics | Station Insights |
+|---|---|
+| ![Operations Analytics](screenshots/03-operations-analytics.png) | ![Station Insights](screenshots/04-station-insights.png) |
+
+| Delay Solutions | |
+|---|---|
+| ![Delay Solutions](screenshots/05-delay-solutions.png) | |
+
+The report file itself is in the repository and opens in Power BI Desktop.
 
 ## The model
 
@@ -82,6 +96,7 @@ DIVIDE is used for every ratio so a zero denominator returns blank instead of an
 - The eight delay-reason spellings are not merged in the model (Weather and Weather Conditions, Staffing and Staff Shortage, Signal Failure written two ways), so the reason dimension has 9 values instead of 6. The figures in this README and in `analysis/` merge them.
 - `Dim Date Journey` and `Dim Date Purchase` are not related to the fact table. The year slicers read the related `Dim date` instead.
 - One measure, `Revenue by journe Date`, points at a table that is not in the model and cannot evaluate.
+- The visuals show amounts with a dollar sign because the measures carry no currency format and Power BI falls back to the report locale. The data is in pounds.
 - The report reads `railway.csv` from a local path, so the data source has to be re-pointed after download.
 
 ## Open it
@@ -100,6 +115,7 @@ data_model.md                        tables, relationships and the measure list
 analysis/key_findings.md             the analysis behind the numbers above
 sql/01_star_schema_constraints.sql   star schema in SQL Server
 data/forecast_may_2024.*             May 2024 forecast and its method
+screenshots/                         the five dashboard pages
 UK_Train_Rides_Docs.pdf              project documentation
 UK_Train_Rides_Presentation.pptx     final presentation
 UK_Train_Rides_Infographic.png       project infographic
